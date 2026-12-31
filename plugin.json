@@ -1,0 +1,6 @@
+{
+  "name": "fink-skills",
+  "version": "0.1.0",
+  "description": "Fink's shared Claude Code skills for team workflows and productivity",
+  "skills": ["./skills/"]
+}
