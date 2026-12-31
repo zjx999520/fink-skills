@@ -1,0 +1,38 @@
+name: Validate Skills
+
+on: [pull_request]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate plugin.json
+        run: python3 -c "import json; json.load(open('plugin.json'))"
+
+      - name: Validate SKILL.md files exist
+        run: |
+          for dir in skills/*/; do
+            if [ ! -f "$dir/SKILL.md" ]; then
+              echo "ERROR: $dir is missing SKILL.md"
+              exit 1
+            fi
+          done
+
+      - name: Validate frontmatter
+        run: |
+          for f in skills/*/SKILL.md; do
+            if ! head -1 "$f" | grep -q "^---"; then
+              echo "ERROR: $f missing YAML frontmatter"
+              exit 1
+            fi
+            if ! grep -q "^name:" "$f"; then
+              echo "ERROR: $f missing 'name' in frontmatter"
+              exit 1
+            fi
+            if ! grep -q "^description:" "$f"; then
+              echo "ERROR: $f missing 'description' in frontmatter"
+              exit 1
+            fi
+          done
