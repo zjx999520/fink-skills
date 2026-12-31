@@ -10,7 +10,7 @@ Add to your `~/.claude/settings.json`:
 {
   "extraKnownMarketplaces": {
     "fink-skills": {
-      "source": { "source": "github", "repo": "finkoslo/fink-skills" }
+      "source": { "source": "github", "repo": "zjx999520/fink-skills" }
     }
   },
   "enabledPlugins": {
